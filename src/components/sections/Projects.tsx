@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useGsapSection } from '@/hooks/useGsapSection'
 import CaseStudyDialog from '@/components/CaseStudyDialog'
 import {
@@ -18,6 +19,7 @@ import {
   type FilterKey,
 } from '@/components/projects/FilterChips'
 import { projects, type Project } from '@/data/portfolioData'
+import { ScrollTrigger } from '@/lib/smooth-scroll'
 
 type ExtendedMeta = SpreadMeta & { filter: FilterKey }
 
@@ -113,6 +115,24 @@ export default function Projects() {
     )
   }, [])
 
+  // Filtering changes the page height, so sections below need new trigger points.
+  useLayoutEffect(() => {
+    ScrollTrigger.refresh()
+  }, [filter])
+
+  // A link to a filtered-out project must bring it back before the scroll runs.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return
+      if (event.target.closest('a[href^="#project-"]')) {
+        flushSync(() => setFilter('all'))
+      }
+    }
+    document.addEventListener('click', onClick, { capture: true })
+    return () =>
+      document.removeEventListener('click', onClick, { capture: true })
+  }, [])
+
   return (
     <section ref={sectionRef} id="work" className="scroll-mt-24 px-6 py-24">
       <div className="mx-auto max-w-6xl">
@@ -124,7 +144,7 @@ export default function Projects() {
             onChange={setFilter}
             counts={counts}
           />
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
             {counts[filter]} of {projects.length} shown
           </p>
         </div>
@@ -133,14 +153,13 @@ export default function Projects() {
           {projects.map((project, index) => {
             const meta = META[project.id]
             if (!meta) return null
-            const dimmed = filter !== 'all' && meta.filter !== filter
+            if (filter !== 'all' && meta.filter !== filter) return null
             return (
               <ProjectSpread
                 key={project.id}
                 project={project}
                 meta={meta}
                 feature={`${pad(index + 1)} of ${pad(projects.length)}`}
-                dimmed={dimmed}
                 onOpen={() => setActive(project)}
               />
             )
@@ -162,7 +181,7 @@ function PageHeader() {
     <header className="border-b border-border/60 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 03 · Selected Work
           </p>
           <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
@@ -173,7 +192,7 @@ function PageHeader() {
             starting with Job Hunter, my AI-assisted job search tracker.
           </p>
         </div>
-        <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
+        <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">
           Spread · {projects.length} features
         </p>
       </div>

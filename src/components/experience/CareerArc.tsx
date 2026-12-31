@@ -23,10 +23,10 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
   return (
     <div className="rounded-2xl border border-border bg-elevated/40 p-5 backdrop-blur-sm md:p-7">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           Career arc · interactive
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
           click a node to switch chapter
         </p>
       </div>
@@ -35,12 +35,12 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
         {/* Connecting rail */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-[8%] right-[8%] top-[34px] h-px bg-gradient-to-r from-accent/40 via-accent/20 to-accent/40"
+          className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[34px] h-px bg-gradient-to-r from-accent/40 via-accent/20 to-accent/40"
         />
 
         {/* Markers — chronological left → right (oldest first) */}
         <ol className="relative grid grid-cols-4 gap-2 md:gap-4">
-          {[...chapters].reverse().map((c) => {
+          {chapters.map((c) => {
             const isActive = c.key === activeKey
             return (
               <li key={c.key}>
@@ -71,7 +71,7 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
                   </span>
                   <span
                     className={cn(
-                      'font-mono text-[10px] uppercase tracking-[0.22em] transition-colors',
+                      'font-mono text-[11px] uppercase tracking-[0.22em] transition-colors',
                       isActive
                         ? 'text-accent'
                         : 'text-subtle group-hover:text-fg',
@@ -81,7 +81,7 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
                   </span>
                   <span
                     className={cn(
-                      'hidden font-mono text-[10px] uppercase tracking-[0.18em] transition-colors md:block',
+                      'hidden font-mono text-[11px] uppercase tracking-[0.18em] transition-colors md:block',
                       isActive ? 'text-fg' : 'text-subtle',
                     )}
                   >
@@ -95,7 +95,7 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
       </div>
 
       {/* Indicator showing position */}
-      <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         Chapter{' '}
         <span className="text-accent">
           {String(

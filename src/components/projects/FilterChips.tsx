@@ -17,7 +17,7 @@ const OPTIONS: { key: FilterKey; label: string }[] = [
 export function FilterChips({ active, onChange, counts }: Props) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <p className="mr-2 font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <p className="mr-2 font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         Filter ·
       </p>
       {OPTIONS.map(({ key, label }) => {
@@ -38,7 +38,7 @@ export function FilterChips({ active, onChange, counts }: Props) {
             {label}
             <span
               className={cn(
-                'rounded-sm px-1 font-mono text-[9px]',
+                'rounded-sm px-1 font-mono text-[10px]',
                 isActive
                   ? 'bg-accent/20 text-accent'
                   : 'bg-canvas/60 text-subtle',

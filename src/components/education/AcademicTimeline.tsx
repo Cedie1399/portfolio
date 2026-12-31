@@ -29,7 +29,7 @@ export function AcademicTimeline() {
 
       <div className="relative grid gap-6 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Academic record · Complete
           </p>
 
@@ -38,7 +38,7 @@ export function AcademicTimeline() {
               <GraduationCapIcon className="h-6 w-6 text-accent" />
             </div>
             <div className="leading-tight">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
                 Bachelor of Science · CS
               </p>
               <p className="font-display text-2xl font-semibold text-fg md:text-3xl">
@@ -72,13 +72,13 @@ export function AcademicTimeline() {
               >
                 <span
                   aria-hidden="true"
-                  className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-accent/50 bg-canvas font-mono text-[10px] font-semibold text-accent"
+                  className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-accent/50 bg-canvas font-mono text-[11px] font-semibold text-accent"
                 >
                   {idx + 1}
                 </span>
 
                 <div className="min-w-0 md:pr-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
                     {m.year}
                   </p>
                   <p className="mt-0.5 font-display text-sm font-semibold text-fg">

@@ -1,5 +1,7 @@
 import { useState, type ReactElement, type SVGProps } from 'react'
 import { cn } from '@/lib/cn'
+import { handleTabKeys } from '@/lib/tab-keys'
+import { projectHref } from '@/data/portfolioData'
 import {
   ProductionIllustration,
   SchemaIllustration,
@@ -24,7 +26,7 @@ type FocusEntry = {
   body: string
   Icon: IconComp
   Illustration: IllusComp
-  linked: { label: string; href: string }[]
+  linked: string[]
 }
 
 const FOCUS: FocusEntry[] = [
@@ -36,8 +38,8 @@ const FOCUS: FocusEntry[] = [
     Icon: DatabaseIcon,
     Illustration: SchemaIllustration,
     linked: [
-      { label: 'Bountiply', href: '#work' },
-      { label: 'Petmania', href: '#work' },
+      'Bountiply',
+      'Petmania',
     ],
   },
   {
@@ -48,8 +50,8 @@ const FOCUS: FocusEntry[] = [
     Icon: WorkflowIcon,
     Illustration: StateMachineIllustration,
     linked: [
-      { label: 'Bountiply', href: '#work' },
-      { label: 'Fabrication System', href: '#work' },
+      'Bountiply',
+      'Fabrication System',
     ],
   },
   {
@@ -59,7 +61,7 @@ const FOCUS: FocusEntry[] = [
     body: 'Configuring the server by hand, picking the process manager, terminating TLS at the reverse proxy, watching uptime — production is part of the design, not something handed off after the merge.',
     Icon: RocketIcon,
     Illustration: ProductionIllustration,
-    linked: [{ label: 'Petmania', href: '#work' }],
+    linked: ['Petmania'],
   },
 ]
 
@@ -74,6 +76,7 @@ export function FocusSwitcher() {
       <div
         role="tablist"
         aria-label="Focus areas"
+        onKeyDown={handleTabKeys}
         className="flex items-stretch border-b border-border bg-canvas/40"
       >
         {FOCUS.map((f) => (
@@ -85,7 +88,7 @@ export function FocusSwitcher() {
             tabIndex={f.key === activeKey ? 0 : -1}
             onClick={() => setActiveKey(f.key)}
             className={cn(
-              'group/tab relative flex flex-1 items-center justify-center gap-2 px-3 py-3 text-[10px] font-medium uppercase tracking-[0.22em] transition-colors sm:gap-2.5 sm:text-xs sm:tracking-[0.2em]',
+              'group/tab relative flex flex-1 items-center justify-center gap-2 px-3 py-3 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors sm:gap-2.5 sm:text-xs sm:tracking-[0.2em]',
               f.key === activeKey
                 ? 'text-fg'
                 : 'text-muted hover:text-fg',
@@ -106,6 +109,8 @@ export function FocusSwitcher() {
 
       <div
         key={activeKey}
+        role="tabpanel"
+        aria-label={active.tab}
         className="grid gap-6 p-6 md:grid-cols-12 md:gap-8 md:p-8 animate-[fadeIn_240ms_ease-out] motion-reduce:animate-none"
       >
         <div className="md:col-span-5">
@@ -115,7 +120,7 @@ export function FocusSwitcher() {
         </div>
 
         <div className="md:col-span-7">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
             Focus · {String(FOCUS.indexOf(active) + 1).padStart(2, '0')} of 03
           </p>
           <h4 className="mt-3 font-display text-xl font-semibold leading-snug text-fg md:text-2xl">
@@ -126,17 +131,17 @@ export function FocusSwitcher() {
           </p>
 
           <div className="mt-6">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-subtle">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-subtle">
               Seen in
             </p>
             <ul className="mt-2 flex flex-wrap gap-2">
-              {active.linked.map((l) => (
-                <li key={l.label}>
+              {active.linked.map((title) => (
+                <li key={title}>
                   <a
-                    href={l.href}
+                    href={projectHref(title)}
                     className="group inline-flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.18em] text-accent transition-colors hover:bg-accent/15"
                   >
-                    {l.label}
+                    {title}
                     <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
                   </a>
                 </li>

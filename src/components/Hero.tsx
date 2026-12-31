@@ -22,11 +22,11 @@ export default function Hero() {
       <div className="relative z-10">
         <Masthead />
 
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+        <div className="mx-auto max-w-[75rem] px-6 py-16 md:py-20">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <HeroContent />
 
-            <aside className="relative lg:col-span-5 lg:pt-10">
+            <aside className="relative min-w-0 lg:col-span-5 lg:pt-10">
               <PinnedTag>FILE PREVIEW</PinnedTag>
               <CodeWindow />
               <Caption>
@@ -48,16 +48,20 @@ function HeroContent() {
       {/* Editorial eyebrow */}
       <div className="flex items-center gap-3">
         <span className="h-px w-12 bg-accent" />
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           The Feature · 01
         </p>
       </div>
 
-      <p className="mt-6 font-display text-[10px] uppercase tracking-[0.32em] text-muted md:text-xs">
+      <p className="mt-6 font-display text-[11px] uppercase tracking-[0.32em] text-muted md:text-xs">
         Featuring the {profile.role}
       </p>
 
-      <h1 className="mt-3 font-display text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-fg md:text-7xl lg:text-[5.2rem]">
+      {/* Labelled so the scramble effect is never read out mid-animation. */}
+      <h1
+        aria-label={profile.name}
+        className="mt-3 font-display text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-fg md:text-7xl lg:text-[5.2rem]"
+      >
         <TextScramble text="Cyrus Daniel" />
         <br />
         <span className="text-fg/85">
@@ -84,7 +88,7 @@ function HeroContent() {
         <p className="font-display text-lg leading-snug text-fg/90 md:text-xl">
           {profile.tagline}
         </p>
-        <footer className="mt-3 text-[10px] uppercase tracking-[0.3em] text-subtle">
+        <footer className="mt-3 text-[11px] uppercase tracking-[0.3em] text-subtle">
           — {profile.name}, on his own work
         </footer>
       </blockquote>
@@ -155,7 +159,7 @@ function SocialRow() {
 function PinnedTag({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-3 flex items-center gap-3">
-      <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+      <span className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
         {children}
       </span>
       <span className="h-px flex-1 bg-border" />
@@ -165,7 +169,7 @@ function PinnedTag({ children }: { children: React.ReactNode }) {
 
 function Caption({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-3 max-w-xs text-[10px] uppercase tracking-[0.22em] text-subtle">
+    <p className="mt-3 max-w-xs text-[11px] uppercase tracking-[0.22em] text-subtle">
       {children}
     </p>
   )
@@ -176,7 +180,7 @@ function ScrollHint() {
     <div className="mt-16 flex items-center justify-center">
       <a
         href="#about"
-        className="group inline-flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-subtle transition-colors hover:text-accent"
+        className="group inline-flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-subtle transition-colors hover:text-accent"
       >
         <span>Continue reading</span>
         <span

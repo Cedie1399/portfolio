@@ -24,9 +24,14 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-canvas/60 backdrop-blur-md">
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 border-b border-border/40 backdrop-blur-md transition-colors',
+        open ? 'bg-canvas/95 md:bg-canvas/60' : 'bg-canvas/60',
+      )}
+    >
       <nav
-        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+        className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-3.5"
         aria-label="Primary"
       >
         <a
@@ -42,7 +47,7 @@ export default function Header() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-[11px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-fg"
+                className="block py-1.5 text-[11px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-fg"
               >
                 {link.label}
               </a>
@@ -68,7 +73,7 @@ export default function Header() {
           'overflow-hidden transition-[max-height,opacity] duration-300 ease-out motion-reduce:transition-none md:hidden',
           open ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0',
         )}
-        aria-hidden={!open}
+        inert={!open}
       >
         <ul className="flex flex-col border-t border-border/40 px-6 pb-4 pt-2">
           {NAV_LINKS.map((link) => (

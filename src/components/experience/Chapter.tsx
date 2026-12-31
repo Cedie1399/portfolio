@@ -35,7 +35,7 @@ type Props = {
 export function Chapter({ entry, index, total, onPrev, onNext }: Props) {
   const { exp, Art } = entry
   const chapterLabel = `${String(index + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}`
-  const isCurrent = index === 0
+  const isCurrent = /present/i.test(exp.period)
 
   return (
     <article
@@ -44,12 +44,12 @@ export function Chapter({ entry, index, total, onPrev, onNext }: Props) {
     >
       {/* Header strip */}
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-canvas/40 px-6 py-3 md:px-8">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           Chapter · {chapterLabel}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {isCurrent && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-accent">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
@@ -57,7 +57,7 @@ export function Chapter({ entry, index, total, onPrev, onNext }: Props) {
               Currently
             </span>
           )}
-          <span className="font-mono text-[10px] tracking-wide text-subtle">
+          <span className="font-mono text-[11px] tracking-wide text-subtle">
             {exp.period}
           </span>
         </div>
@@ -98,7 +98,7 @@ export function Chapter({ entry, index, total, onPrev, onNext }: Props) {
 
           {/* Highlights */}
           <div className="mt-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
               Day to day
             </p>
             <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted md:text-base">
@@ -118,7 +118,7 @@ export function Chapter({ entry, index, total, onPrev, onNext }: Props) {
           {/* At a glance */}
           <div className="sticky top-24 space-y-4">
             <div className="rounded-xl border border-border bg-canvas/60 p-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 At a glance
               </p>
               <ul className="mt-4 space-y-3">
@@ -129,7 +129,7 @@ export function Chapter({ entry, index, total, onPrev, onNext }: Props) {
 
               {entry.tech.length > 0 && (
                 <div className="mt-5 border-t border-border/60 pt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
                     Tech
                   </p>
                   <TechStrip names={entry.tech} />
@@ -185,7 +185,7 @@ function TechStrip({ names }: { names: string[] }) {
         return (
           <li
             key={name}
-            className="group/chip relative inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas/70 px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-muted transition-colors hover:border-accent/40 hover:text-fg"
+            className="group/chip relative inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas/70 px-2 py-1 text-[11px] uppercase tracking-[0.15em] text-muted transition-colors hover:border-accent/40 hover:text-fg"
           >
             {Icon ? (
               <Icon className="h-3.5 w-3.5 text-muted transition-colors group-hover/chip:text-accent" />
@@ -194,7 +194,7 @@ function TechStrip({ names }: { names: string[] }) {
             {role && (
               <span
                 role="tooltip"
-                className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-canvas/95 px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-fg opacity-0 shadow-md backdrop-blur transition-opacity duration-200 group-hover/chip:opacity-100 motion-reduce:transition-none"
+                className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-canvas/95 px-2 py-1 text-[11px] uppercase tracking-[0.15em] text-fg opacity-0 shadow-md backdrop-blur transition-opacity duration-200 group-hover/chip:opacity-100 motion-reduce:transition-none"
               >
                 {role}
               </span>
@@ -225,21 +225,21 @@ function ChapterNav({
         type="button"
         disabled={!hasPrev}
         onClick={onPrev}
-        className="group inline-flex items-center justify-center gap-2 rounded-md border border-border bg-elevated/40 px-3 py-2.5 text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:border-hairline/40 hover:text-fg disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-muted"
+        className="group inline-flex items-center justify-center gap-2 rounded-md border border-border bg-elevated/40 px-3 py-2.5 text-[11px] uppercase tracking-[0.22em] text-muted transition-colors hover:border-hairline/40 hover:text-fg disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border disabled:hover:text-muted"
         aria-label="Previous chapter"
       >
-        <ArrowUpRightIcon className="h-3.5 w-3.5 -scale-x-100 -rotate-90" />
+        <ArrowUpRightIcon className="h-3.5 w-3.5 -rotate-[135deg]" />
         Prev
       </button>
       <button
         type="button"
         disabled={!hasNext}
         onClick={onNext}
-        className="group inline-flex items-center justify-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-3 py-2.5 text-[10px] uppercase tracking-[0.22em] text-accent transition-colors hover:bg-accent/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:border-border disabled:bg-transparent disabled:text-muted"
+        className="group inline-flex items-center justify-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-3 py-2.5 text-[11px] uppercase tracking-[0.22em] text-accent transition-colors hover:bg-accent/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:border-border disabled:bg-transparent disabled:text-muted"
         aria-label="Next chapter"
       >
         Next
-        <ArrowUpRightIcon className="h-3.5 w-3.5 rotate-90" />
+        <ArrowUpRightIcon className="h-3.5 w-3.5 rotate-45" />
       </button>
     </div>
   )

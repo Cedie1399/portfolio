@@ -23,7 +23,7 @@ function todayLabel(): string {
 export function Masthead() {
   return (
     <div className="relative border-y border-border/60 bg-canvas/40 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-6 py-3 text-[10px] uppercase tracking-[0.22em]">
+      <div className="mx-auto flex max-w-[75rem] flex-wrap items-center justify-between gap-y-2 px-6 py-3 text-[11px] uppercase tracking-[0.22em]">
         <p className="font-display font-semibold text-fg">
           Cyrus<span className="text-accent">·</span>Quarterly
         </p>

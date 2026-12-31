@@ -75,14 +75,14 @@ function PageHeader() {
     <header className="border-b border-border/60 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 02 · About
           </p>
           <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
             From client websites to full-stack products.
           </h2>
         </div>
-        <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
+        <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">
           Reading time · ~3 min
         </p>
       </div>
@@ -101,7 +101,7 @@ function SubHeader({
 }) {
   return (
     <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-      <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+      <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
         Section {number} · {label}
       </p>
       <h3 className="font-display text-xl font-semibold text-fg md:text-2xl">
@@ -114,7 +114,7 @@ function SubHeader({
 function FeatureArticle() {
   return (
     <article className="lg:col-span-8">
-      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         ── Profile · the engineer ──
       </p>
 
@@ -135,7 +135,7 @@ function FeatureArticle() {
         <p className="font-display text-lg leading-snug text-fg/90 md:text-xl">
           {profile.tagline}
         </p>
-        <footer className="mt-3 text-[10px] uppercase tracking-[0.3em] text-subtle">
+        <footer className="mt-3 text-[11px] uppercase tracking-[0.3em] text-subtle">
           — {profile.name}, on his own work
         </footer>
       </blockquote>
@@ -170,10 +170,10 @@ function Sidebar() {
 function SidebarHeader() {
   return (
     <div className="flex items-center justify-between">
-      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
         At a glance
       </p>
-      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         Sidebar · 01
       </span>
     </div>
@@ -199,10 +199,10 @@ function StatTile({ stat }: { stat: Stat }) {
         {stat.suffix}
       </p>
       <div>
-        <p className="text-[10px] uppercase tracking-[0.18em] text-fg/80">
+        <p className="text-[11px] uppercase tracking-[0.18em] text-fg/80">
           {stat.label}
         </p>
-        <p className="text-[10px] tracking-wide text-subtle">{stat.caption}</p>
+        <p className="text-[11px] tracking-wide text-subtle">{stat.caption}</p>
       </div>
     </li>
   )
@@ -211,7 +211,7 @@ function StatTile({ stat }: { stat: Stat }) {
 function Marginalia() {
   return (
     <div className="mt-5 border-t border-border/60 pt-4">
-      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         Editor's note
       </p>
       <p className="mt-2 text-xs leading-relaxed text-muted">

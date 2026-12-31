@@ -11,7 +11,7 @@ export default {
         border: '#1f2632',
         fg: '#e6edf3',
         muted: '#8b949e',
-        subtle: '#6e7681',
+        subtle: '#828b96',
         accent: '#34d399',
         'accent-bright': '#6ee7b7',
         hairline: '#cbd5e1',

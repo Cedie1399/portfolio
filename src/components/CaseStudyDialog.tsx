@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode, type MouseEvent } from 'react'
 import type { Project } from '@/data/portfolioData'
+import { lockPageScroll } from '@/lib/smooth-scroll'
 
 type Props = {
   project: Project | null
@@ -8,6 +9,7 @@ type Props = {
 
 export default function CaseStudyDialog({ project, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const lastProjectRef = useRef<Project | null>(null)
 
   if (project) {
@@ -21,10 +23,17 @@ export default function CaseStudyDialog({ project, onClose }: Props) {
     if (!dialog) return
     if (project && !dialog.open) {
       dialog.showModal()
+      scrollRef.current?.scrollTo(0, 0)
     } else if (!project && dialog.open) {
       dialog.close()
     }
   }, [project])
+
+  const isOpen = project !== null
+  useEffect(() => {
+    if (!isOpen) return
+    return lockPageScroll()
+  }, [isOpen])
 
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.target === dialogRef.current) {
@@ -38,16 +47,16 @@ export default function CaseStudyDialog({ project, onClose }: Props) {
       onClose={onClose}
       onClick={handleBackdropClick}
       aria-labelledby="case-study-title"
-      className="case-study-dialog m-0 ml-auto h-screen max-h-screen w-full max-w-full border-l border-border bg-canvas p-0 text-fg md:max-w-2xl"
+      className="case-study-dialog m-0 ml-auto h-dvh max-h-dvh w-full max-w-full border-l border-border bg-canvas p-0 text-fg md:max-w-2xl"
     >
       {rendered && cs && (
         <div className="flex h-full flex-col">
           <header className="flex items-center justify-between border-b border-border/50 px-6 py-4">
             <div className="flex items-center gap-3">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-muted">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-muted">
                 Case Study
               </p>
-              <span className="hidden text-[10px] uppercase tracking-[0.22em] text-subtle sm:inline">
+              <span className="hidden text-[11px] uppercase tracking-[0.22em] text-subtle sm:inline">
                 · Esc to close
               </span>
             </div>
@@ -63,7 +72,14 @@ export default function CaseStudyDialog({ project, onClose }: Props) {
             </button>
           </header>
 
-          <div className="flex-1 overflow-y-auto px-6 py-10">
+          <div
+            ref={scrollRef}
+            data-lenis-prevent
+            tabIndex={0}
+            role="region"
+            aria-labelledby="case-study-title"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-10 focus-visible:ring-inset focus-visible:ring-offset-0"
+          >
             <h2
               id="case-study-title"
               className="font-display text-3xl font-semibold leading-tight text-fg md:text-4xl"
@@ -127,7 +143,7 @@ function Section({
 }) {
   return (
     <section className="mt-10">
-      <h3 className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">
+      <h3 className="mb-4 text-[11px] uppercase tracking-[0.22em] text-muted">
         {title}
       </h3>
       <div className="text-sm leading-relaxed text-fg/85">{children}</div>

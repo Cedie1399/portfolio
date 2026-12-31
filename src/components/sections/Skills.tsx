@@ -1,4 +1,5 @@
 import { useGsapSection } from '@/hooks/useGsapSection'
+import { projectHref } from '@/data/portfolioData'
 import { useCountUp } from '@/hooks/useCountUp'
 import { TextScramble } from '@/components/TextScramble'
 import { SKILL_ICONS } from '@/components/skills/icons'
@@ -145,7 +146,7 @@ function PageHeader({ totalTools }: { totalTools: number }) {
     <header className="border-b border-border/60 pb-6 sm:pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 06 · Skills
           </p>
           <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold leading-tight text-fg sm:mt-4 sm:text-3xl md:text-5xl">
@@ -156,7 +157,7 @@ function PageHeader({ totalTools }: { totalTools: number }) {
             top with the story behind each one, the supporting cast below.
           </p>
         </div>
-        <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
+        <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">
           Field guide · <CountUpNum target={totalTools} /> tools
         </p>
       </div>
@@ -167,7 +168,7 @@ function PageHeader({ totalTools }: { totalTools: number }) {
 function HeadlineLead() {
   return (
     <div className="max-w-3xl">
-      <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+      <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
         The Headline Six
       </p>
       <h3 className="mt-3 font-display text-xl font-semibold leading-tight text-fg sm:text-2xl md:text-4xl">
@@ -199,7 +200,7 @@ function HeadlineArticle({
       style={{ ['--brand' as string]: color }}
     >
       <div className="flex items-baseline gap-3 md:col-span-2 md:block md:gap-0">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-subtle">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-subtle">
           No. {num}
         </p>
         <p
@@ -249,7 +250,7 @@ function HeadlineArticle({
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-1.5 sm:mt-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
             Used in ·
           </p>
           {entry.usedIn.map((project) => (
@@ -271,7 +272,7 @@ function AlsoInTheKit({
   return (
     <section>
       <header className="border-b border-border/40 pb-4 sm:pb-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           Also in the kit
         </p>
         <h3 className="mt-2 max-w-2xl font-display text-xl font-semibold leading-tight text-fg sm:text-2xl md:text-3xl">
@@ -294,9 +295,9 @@ function CohortRow({ cohort }: { cohort: Cohort }) {
 
   return (
     <div className="grid gap-3 md:grid-cols-12 md:items-start md:gap-6">
-      <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-subtle md:col-span-3 md:pt-1.5">
+      <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-subtle md:col-span-3 md:pt-1.5">
         {cohort.label}
-        <span className="ml-2 text-subtle/70">· {count}</span>
+        <span className="ml-2 text-subtle">· {count}</span>
       </p>
       <ul className="flex flex-wrap gap-2 sm:gap-2.5 md:col-span-9">
         {cohort.items.map((item) => (
@@ -325,13 +326,13 @@ function ToolChip({ name, role }: { name: string; role: string }) {
         {Icon ? (
           <Icon className="h-3.5 w-3.5" />
         ) : (
-          <span className="font-mono text-[8px] font-semibold">
+          <span className="font-mono text-[10px] font-semibold">
             {name.slice(0, 2).toUpperCase()}
           </span>
         )}
       </span>
       <span className="font-medium text-fg">{shortName(name)}</span>
-      <span aria-hidden="true" className="text-subtle/70">
+      <span aria-hidden="true" className="text-subtle">
         ·
       </span>
       <span className="text-muted">{role}</span>
@@ -353,11 +354,11 @@ function ProjectChip({ project }: { project: string }) {
   )
 
   const className =
-    'group/chip inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:border-accent/40 hover:text-fg'
+    'group/chip inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas/60 px-2.5 py-1 text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:border-accent/40 hover:text-fg'
 
   if (internal) {
     return (
-      <a href="#work" className={className}>
+      <a href={projectHref(project)} className={className}>
         {content}
       </a>
     )
@@ -377,7 +378,7 @@ function ClosingNote() {
       <p className="max-w-2xl font-display text-base leading-snug text-fg/90 md:text-lg">
         The tool is the boring part. What it gets used for is the story.
       </p>
-      <footer className="mt-3 text-[10px] uppercase tracking-[0.3em] text-subtle">
+      <footer className="mt-3 text-[11px] uppercase tracking-[0.3em] text-subtle">
         — Editor's note
       </footer>
     </blockquote>

@@ -25,7 +25,6 @@ type Props = {
   meta: SpreadMeta
   /** Position label, e.g. "01 of 06". */
   feature: string
-  dimmed: boolean
   onOpen: () => void
 }
 
@@ -39,30 +38,23 @@ export function ProjectSpread({
   project,
   meta,
   feature,
-  dimmed,
   onOpen,
 }: Props) {
   const { Visual } = meta
 
   return (
-    <article className="relative overflow-hidden rounded-2xl border border-border bg-elevated/40 backdrop-blur-sm">
-      <div
-        aria-hidden={dimmed || undefined}
-        inert={dimmed || undefined}
-        className={cn(
-          'transition-[opacity,filter,transform] duration-500 motion-reduce:transition-none',
-          dimmed &&
-            'pointer-events-none opacity-30 saturate-0 scale-[0.99] cursor-default',
-        )}
-      >
+    <article
+      id={`project-${project.id}`}
+      className="relative overflow-hidden rounded-2xl border border-border bg-elevated/40 backdrop-blur-sm"
+    >
       {/* Header strip */}
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-canvas/40 px-6 py-3 md:px-8">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           Feature · {feature}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] ${STATUS_TONE[meta.status]}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.18em] ${STATUS_TONE[meta.status]}`}
           >
             <span
               aria-hidden="true"
@@ -70,10 +62,10 @@ export function ProjectSpread({
             />
             {meta.status}
           </span>
-          <span className="font-mono text-[10px] tracking-wide text-subtle">
+          <span className="font-mono text-[11px] tracking-wide text-subtle">
             {meta.year}
           </span>
-          <span className="text-[10px] uppercase tracking-[0.18em] text-subtle">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-subtle">
             · {meta.domainLabel}
           </span>
         </div>
@@ -95,7 +87,7 @@ export function ProjectSpread({
 
         <div className="md:col-span-5">
           <div className="rounded-xl border border-border bg-canvas/60 p-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
               At a glance
             </p>
             <ul className="mt-4 space-y-3">
@@ -105,7 +97,7 @@ export function ProjectSpread({
             </ul>
 
             <div className="mt-5 border-t border-border/60 pt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
                 Tech
               </p>
               <TechStrip names={meta.primaryTech} />
@@ -123,7 +115,6 @@ export function ProjectSpread({
             </button>
           )}
         </div>
-      </div>
       </div>
     </article>
   )
@@ -162,15 +153,9 @@ function ClickableVisual({
             </span>
           </div>
         )}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 left-3 rounded bg-canvas/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.22em] text-subtle backdrop-blur"
-        >
-          Fig. {project.id.slice(0, 3)}
-        </span>
       </button>
       <figcaption className="mt-3 max-w-xl text-[11px] uppercase tracking-[0.22em] text-subtle">
-        Fig. {project.id.slice(0, 3)} — Illustration.
+        {project.title}, illustrated
       </figcaption>
     </figure>
   )
@@ -210,7 +195,7 @@ function TechStrip({ names }: { names: string[] }) {
         return (
           <li
             key={name}
-            className="group/chip relative inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas/70 px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-muted transition-colors hover:border-accent/40 hover:text-fg"
+            className="group/chip relative inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas/70 px-2 py-1 text-[11px] uppercase tracking-[0.15em] text-muted transition-colors hover:border-accent/40 hover:text-fg"
           >
             {Icon ? (
               <Icon className="h-3.5 w-3.5 text-muted transition-colors group-hover/chip:text-accent" />
@@ -219,7 +204,7 @@ function TechStrip({ names }: { names: string[] }) {
             {role && (
               <span
                 role="tooltip"
-                className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-canvas/95 px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-fg opacity-0 shadow-md backdrop-blur transition-opacity duration-200 group-hover/chip:opacity-100 motion-reduce:transition-none"
+                className="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-canvas/95 px-2 py-1 text-[11px] uppercase tracking-[0.15em] text-fg opacity-0 shadow-md backdrop-blur transition-opacity duration-200 group-hover/chip:opacity-100 motion-reduce:transition-none"
               >
                 {role}
               </span>

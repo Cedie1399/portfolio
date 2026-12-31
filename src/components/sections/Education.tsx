@@ -1,6 +1,10 @@
 import { useGsapSection } from '@/hooks/useGsapSection'
 import { useCountUp } from '@/hooks/useCountUp'
-import { certifications, education } from '@/data/portfolioData'
+import {
+  certifications,
+  education,
+  projectHref,
+} from '@/data/portfolioData'
 import { AcademicTimeline } from '@/components/education/AcademicTimeline'
 import {
   BriefcaseIcon,
@@ -51,7 +55,7 @@ function PageHeader() {
     <header className="border-b border-border/60 pb-6 sm:pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 05 · Education
           </p>
           <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold leading-tight text-fg sm:mt-4 sm:text-3xl md:text-5xl">
@@ -63,7 +67,7 @@ function PageHeader() {
             Engineer. Classroom on one rail, production code on the other.
           </p>
         </div>
-        <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
+        <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">
           Reading time · ~2 min
         </p>
       </div>
@@ -78,7 +82,7 @@ function FeatureArticle({
 }) {
   return (
     <article className="lg:col-span-7">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.22em] text-accent">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
         <SparkleIcon className="h-3 w-3" />
         Bachelor's Program
       </span>
@@ -112,7 +116,7 @@ function FeatureArticle({
           Classroom on one rail, production code on the other — the degree
           finished alongside, not before, the work.
         </p>
-        <footer className="mt-3 text-[10px] uppercase tracking-[0.3em] text-subtle">
+        <footer className="mt-3 text-[11px] uppercase tracking-[0.3em] text-subtle">
           — Editor's framing
         </footer>
       </blockquote>
@@ -139,10 +143,10 @@ function Sidebar() {
       <div className="space-y-4 lg:sticky lg:top-24">
         <div className="rounded-2xl border border-border bg-elevated/40 p-5 backdrop-blur-sm md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
               At a glance
             </p>
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
               Sidebar · 01
             </span>
           </div>
@@ -150,7 +154,7 @@ function Sidebar() {
           <div className="mt-5 flex items-center gap-5">
             <GraduationBadge />
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
                 Degree status
               </p>
               <p className="mt-1 font-display text-base font-semibold text-fg">
@@ -191,7 +195,7 @@ function StatTile({ stat }: { stat: SidebarStat }) {
           <span className="text-sm text-accent">{stat.suffix}</span>
         )}
       </p>
-      <p className="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-subtle">
+      <p className="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-subtle">
         {stat.label}
       </p>
     </li>
@@ -239,7 +243,7 @@ function GraduationBadge() {
       <div className="absolute inset-0 grid place-items-center">
         <div className="flex flex-col items-center">
           <GraduationCapIcon className="h-6 w-6 text-accent" />
-          <p className="-mt-0.5 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-fg">
+          <p className="-mt-0.5 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-fg">
             2026
           </p>
         </div>
@@ -256,7 +260,7 @@ function Certifications() {
     >
       <h3
         id="certifications-title"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent"
+        className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent"
       >
         Certifications &amp; training
       </h3>
@@ -291,10 +295,10 @@ function ThesisSpotlight() {
       </div>
 
       <div className="relative flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           Thesis Spotlight · Feature
         </p>
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
           Artifact · 01
         </span>
       </div>
@@ -314,13 +318,13 @@ function ThesisSpotlight() {
 
           <div className="mt-5 flex flex-wrap gap-2">
             <a
-              href="#work"
+              href={projectHref('Petmania')}
               className="group inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-4 py-2.5 text-[11px] uppercase tracking-[0.22em] text-accent transition-colors hover:bg-accent/15"
             >
-              Read full case study
+              See the project
               <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
             </a>
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas/60 px-3 py-2.5 text-[10px] uppercase tracking-[0.18em] text-muted">
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas/60 px-3 py-2.5 text-[11px] uppercase tracking-[0.18em] text-muted">
               <BriefcaseIcon className="h-3.5 w-3.5 text-accent/70" />
               Parallel with SDE role
             </span>

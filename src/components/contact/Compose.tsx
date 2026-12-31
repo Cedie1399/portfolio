@@ -71,10 +71,10 @@ export function Compose({ email }: Props) {
   return (
     <article className="rounded-2xl border border-border bg-elevated/40 p-5 backdrop-blur-sm md:p-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
           Compose · pick your topic
         </p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
           subject pre-filled
         </p>
       </div>
@@ -107,7 +107,7 @@ export function Compose({ email }: Props) {
         key={activeKey}
         className="mt-5 overflow-hidden rounded-lg border border-border bg-canvas/70 px-4 py-3 animate-[fadeIn_220ms_ease-out] motion-reduce:animate-none"
       >
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
           Subject preview
         </p>
         <p className="mt-1 font-mono text-sm text-fg">

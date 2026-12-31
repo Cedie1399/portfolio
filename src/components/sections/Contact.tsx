@@ -74,7 +74,7 @@ function PageHeader() {
     <header className="border-b border-border/60 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 07 · Contact
           </p>
           <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
@@ -86,7 +86,7 @@ function PageHeader() {
             itself.
           </p>
         </div>
-        <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
+        <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">
           Endpaper · fin
         </p>
       </div>
@@ -104,7 +104,7 @@ function EditorsNote() {
         <MailIcon className="h-48 w-48 text-fg" />
       </div>
 
-      <p className="relative font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+      <p className="relative font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
         Editor's note · from the desk of
       </p>
 
@@ -119,7 +119,7 @@ function EditorsNote() {
           The next interesting system to build is the one I haven't seen yet —
           if you're shipping it, I'd like to hear about it.
         </p>
-        <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.3em] text-subtle">
+        <footer className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.3em] text-subtle">
           <span>— {profile.name}</span>
           <span className="font-mono">{profile.role}</span>
         </footer>
@@ -135,7 +135,7 @@ function EditorsNote() {
 function CallOut() {
   return (
     <aside className="rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/[0.06] via-elevated/40 to-elevated/20 p-5 md:p-7 lg:col-span-4">
-      <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+      <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
         At a glance
       </p>
 
@@ -160,7 +160,7 @@ function Field({
 }) {
   return (
     <div>
-      <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <dt className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         {label}
       </dt>
       <dd
@@ -204,7 +204,7 @@ function MethodCard({
           <ArrowUpRightIcon className="h-4 w-4 text-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent motion-reduce:transition-none" />
         </div>
 
-        <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-muted">
+        <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-muted">
           {method}
         </p>
         <p className="mt-1 truncate font-display text-sm font-semibold text-fg">
@@ -229,7 +229,7 @@ function FinMarker() {
         </span>
         <span className="h-px w-12 bg-border" />
       </div>
-      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-subtle">
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
         Thanks for reading · {new Date().getFullYear()}
       </p>
     </div>

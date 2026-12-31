@@ -66,8 +66,8 @@ export function SdeArt() {
       <Service x={250} y={40} label="payments" sub="stripe" accent />
       <Service x={30} y={170} label="storage" sub="s3" />
       <Service x={250} y={170} label="email" sub="ses" />
-      <Service x={140} y={20} label="react" small />
-      <Service x={140} y={195} label="postgres" accent small />
+      <Service x={156} y={20} label="react" small />
+      <Service x={156} y={195} label="postgres" accent small />
 
       {/* connecting lines */}
       <g
@@ -76,11 +76,11 @@ export function SdeArt() {
         strokeWidth="1"
         fill="none"
       >
-        <path d="M82 60 L142 110" />
-        <path d="M248 60 L218 110" />
-        <path d="M82 190 L142 130" />
-        <path d="M248 190 L218 130" />
-        <path d="M180 40 L180 100" />
+        <path d="M90 60 L140 106" />
+        <path d="M250 60 L220 106" />
+        <path d="M90 182 L140 134" />
+        <path d="M250 182 L220 134" />
+        <path d="M180 44 L180 100" />
         <path d="M180 140 L180 195" />
       </g>
     </svg>

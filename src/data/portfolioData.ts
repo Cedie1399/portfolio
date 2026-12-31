@@ -503,6 +503,12 @@ export const projects: Project[] = [
   },
 ]
 
+/** In-page link to a project's card, looked up by its title. */
+export function projectHref(title: string): string {
+  const project = projects.find((p) => p.title === title)
+  return project ? `#project-${project.id}` : '#work'
+}
+
 export const skills: SkillCategory[] = [
   {
     category: 'Frontend',

@@ -41,7 +41,7 @@ export function LiveClock() {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent">
+      <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
         <span className="relative flex h-2 w-2">
           <span
             className={
@@ -59,7 +59,7 @@ export function LiveClock() {
         {s.isWorking ? 'Usually online' : 'Off hours'}
       </span>
 
-      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated/60 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.22em] text-muted">
+      <span className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated/60 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
         <ClockGlyph />
         Manila ·{' '}
         <span className="text-fg" aria-live="polite">
@@ -67,7 +67,7 @@ export function LiveClock() {
         </span>
       </span>
 
-      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-subtle">
+      <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-subtle">
         Replies in ~
         <span className="text-accent">{s.hoursUntilReply}h</span>
       </span>

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { handleTabKeys } from '@/lib/tab-keys'
 
 type TabKey = 'about.ts' | 'stack.ts' | 'contact.ts'
 
@@ -17,7 +18,7 @@ export function CodeWindow() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </div>
-        <p className="ml-2 text-[10px] uppercase tracking-[0.22em] text-subtle">
+        <p className="ml-2 text-[11px] uppercase tracking-[0.22em] text-subtle">
           ~/portfolio
         </p>
       </div>
@@ -26,6 +27,7 @@ export function CodeWindow() {
       <div
         role="tablist"
         aria-label="Code preview"
+        onKeyDown={handleTabKeys}
         className="flex items-stretch border-b border-border bg-elevated/40"
       >
         {TABS.map((t) => (
@@ -61,9 +63,11 @@ export function CodeWindow() {
       <div className="relative overflow-hidden">
         <div
           key={tab}
+          role="tabpanel"
+          aria-label={tab}
           className="animate-[fadeIn_220ms_ease-out] motion-reduce:animate-none"
         >
-          <pre className="grid grid-cols-[2.5rem_1fr] gap-x-3 px-3 py-5 font-mono text-[12px] leading-6 md:text-[13px]">
+          <pre className="grid overflow-x-auto grid-cols-[2.5rem_1fr] gap-x-3 px-3 py-5 font-mono text-[12px] leading-6 md:text-[13px]">
             <LineNumbers count={LINES[tab].length} />
             <code className="text-fg/90">
               {LINES[tab].map((line, i) => (
@@ -76,7 +80,7 @@ export function CodeWindow() {
         </div>
 
         {/* Status bar */}
-        <div className="flex items-center justify-between border-t border-border bg-elevated/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-subtle">
+        <div className="flex items-center justify-between border-t border-border bg-elevated/40 px-3 py-1.5 text-[11px] uppercase tracking-[0.22em] text-subtle">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             TypeScript
@@ -90,7 +94,7 @@ export function CodeWindow() {
 
 function LineNumbers({ count }: { count: number }) {
   return (
-    <code aria-hidden="true" className="text-right text-subtle/70 select-none">
+    <code aria-hidden="true" className="text-right text-subtle select-none">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i}>{(i + 1).toString().padStart(2, '0')}</div>
       ))}
@@ -132,7 +136,7 @@ function Var({ children }: { children: ReactNode }) {
 }
 
 function Cm({ children }: { children: ReactNode }) {
-  return <span className="text-subtle/80 italic">{children}</span>
+  return <span className="text-subtle italic">{children}</span>
 }
 
 function Cursor() {

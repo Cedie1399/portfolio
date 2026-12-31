@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { ScrollTrigger } from '@/lib/smooth-scroll'
 import { useGsapSection } from '@/hooks/useGsapSection'
 import { experiences } from '@/data/portfolioData'
 import {
@@ -16,8 +17,8 @@ import {
 } from '@/components/experience/roleArt'
 
 // Chapter entries — assembled from data + per-chapter narrative metadata.
-// Order: newest first (index 0 = current role).
-const CHAPTERS: ChapterEntry[] = experiences.map((exp) => {
+// Order: oldest first, so chapter numbers and Next follow the timeline.
+const CHAPTERS: ChapterEntry[] = [...experiences].reverse().map((exp) => {
   switch (exp.id) {
     case 'sri-sde':
       return {
@@ -102,7 +103,7 @@ const CHAPTERS: ChapterEntry[] = experiences.map((exp) => {
 export default function Experience() {
   const sectionRef = useGsapSection<HTMLElement>()
   const [activeKey, setActiveKey] = useState<string>(
-    CHAPTERS[0]?.key ?? '',
+    CHAPTERS[CHAPTERS.length - 1]?.key ?? '',
   )
 
   const activeIndex = Math.max(
@@ -110,6 +111,11 @@ export default function Experience() {
     CHAPTERS.findIndex((c) => c.key === activeKey),
   )
   const active = CHAPTERS[activeIndex]
+
+  // Chapters differ in height, so sections below need new trigger points.
+  useLayoutEffect(() => {
+    ScrollTrigger.refresh()
+  }, [activeKey])
 
   const goPrev = () => {
     const prev = CHAPTERS[activeIndex - 1]
@@ -164,7 +170,7 @@ function PageHeader() {
     <header className="border-b border-border/60 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
+          <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 04 · Experience
           </p>
           <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
@@ -177,7 +183,7 @@ function PageHeader() {
             to read its chapter.
           </p>
         </div>
-        <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
+        <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">
           CV · {CHAPTERS.length} chapters
         </p>
       </div>

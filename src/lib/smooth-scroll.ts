@@ -4,6 +4,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
+let activeLenis: Lenis | null = null
+
+// Freezes page scrolling while a modal is open. Returns the unlock function.
+// Scrollable content inside the modal needs `data-lenis-prevent`.
+export function lockPageScroll(): () => void {
+  const root = document.documentElement
+  const previousOverflow = root.style.overflow
+  activeLenis?.stop()
+  root.style.overflow = 'hidden'
+  return () => {
+    root.style.overflow = previousOverflow
+    activeLenis?.start()
+  }
+}
+
 type SmoothScrollHandle = {
   destroy: () => void
 }
@@ -12,6 +27,7 @@ type SmoothScrollHandle = {
 // should land. We aim for ~22% of viewport height so the section heading
 // sits in the upper third (centered-feeling), clamped to never overlap
 // the sticky navbar at small viewport heights.
+// Keep in sync with `scroll-padding-top` in index.css.
 const NAVBAR_CLEARANCE_PX = 80
 const VIEWPORT_OFFSET_RATIO = 0.22
 
@@ -31,6 +47,8 @@ export function initSmoothScroll(): SmoothScrollHandle | null {
     duration: 1.15,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
   })
+
+  activeLenis = lenis
 
   const onScroll = () => ScrollTrigger.update()
   lenis.on('scroll', onScroll)
@@ -77,10 +95,18 @@ export function initSmoothScroll(): SmoothScrollHandle | null {
     )
     const scrollTarget = sectionHeader ?? el
 
-    lenis.scrollTo(scrollTarget, {
-      offset: -computeAnchorOffset(),
-      duration: 0.9,
-    })
+    // Wait for layout to settle: the click may have changed the page height
+    // (e.g. resetting the project filter). Lenis adds the CSS
+    // scroll-padding-top itself, so only the remainder is passed here.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        lenis.resize()
+        lenis.scrollTo(scrollTarget, {
+          offset: NAVBAR_CLEARANCE_PX - computeAnchorOffset(),
+          duration: 0.9,
+        })
+      }),
+    )
 
     // Update the URL hash so back-button + bookmarking still work
     if (window.location.hash !== hash) {
@@ -96,6 +122,7 @@ export function initSmoothScroll(): SmoothScrollHandle | null {
       lenis.off('scroll', onScroll)
       gsap.ticker.remove(raf)
       lenis.destroy()
+      activeLenis = null
     },
   }
 }
