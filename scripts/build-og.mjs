@@ -39,7 +39,7 @@ const svg = `
   <!-- Eyebrow -->
   <text x="80" y="200" font-family='${FONT_STACK}'
         font-size="22" font-weight="500" fill="#8b949e" letter-spacing="6">
-    SOFTWARE DEVELOPMENT ENGINEER
+    FULL STACK DEVELOPER
   </text>
 
   <!-- Name -->
@@ -51,7 +51,7 @@ const svg = `
   <!-- Tagline -->
   <text x="80" y="386" font-family='${FONT_STACK}'
         font-size="30" font-weight="400" fill="#8b949e">
-    Full-stack engineer · Spring Boot · React · 3D
+    React · Next.js · TypeScript · Spring Boot
   </text>
 
   <!-- Bottom hairline accent + URL -->

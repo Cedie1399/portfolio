@@ -1,6 +1,7 @@
 import type { ReactElement, SVGProps } from 'react'
 import {
   AwsIcon,
+  SparkleIcon,
   GitHubIcon,
   NextJsIcon,
   ReactIcon,
@@ -14,6 +15,7 @@ import {
 } from '@/components/hero/icons'
 import {
   MySqlIcon,
+  StripeIcon,
   TailwindIcon,
 } from '@/components/projects/icons'
 
@@ -114,4 +116,8 @@ export const SKILL_ICONS: Record<string, IconComp> = {
   Nginx: NginxIcon,
   GitHub: GitHubIcon,
   GitLab: GitLabIcon,
+  Stripe: StripeIcon,
+  // AI
+  Claude: SparkleIcon,
+  'Claude Code': SparkleIcon,
 }

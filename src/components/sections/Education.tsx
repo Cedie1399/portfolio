@@ -1,6 +1,6 @@
 import { useGsapSection } from '@/hooks/useGsapSection'
 import { useCountUp } from '@/hooks/useCountUp'
-import { education } from '@/data/portfolioData'
+import { certifications, education } from '@/data/portfolioData'
 import { AcademicTimeline } from '@/components/education/AcademicTimeline'
 import {
   BriefcaseIcon,
@@ -36,6 +36,10 @@ export default function Education() {
 
         <div className="mt-8">
           <ThesisSpotlight />
+        </div>
+
+        <div className="mt-8">
+          <Certifications />
         </div>
       </div>
     </section>
@@ -241,6 +245,38 @@ function GraduationBadge() {
         </div>
       </div>
     </div>
+  )
+}
+
+function Certifications() {
+  return (
+    <section
+      aria-labelledby="certifications-title"
+      className="rounded-2xl border border-border bg-elevated/40 p-5 sm:p-6 md:p-8"
+    >
+      <h3
+        id="certifications-title"
+        className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent"
+      >
+        Certifications &amp; training
+      </h3>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        {certifications.map((c) => (
+          <li
+            key={c.title}
+            className="flex items-baseline justify-between gap-4 rounded-xl border border-border bg-canvas/60 p-4"
+          >
+            <div>
+              <p className="font-display text-sm font-semibold text-fg">
+                {c.title}
+              </p>
+              <p className="mt-1 text-xs text-muted">{c.issuer}</p>
+            </div>
+            <span className="font-mono text-xs text-subtle">{c.year}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

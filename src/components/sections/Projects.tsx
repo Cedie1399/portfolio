@@ -3,7 +3,10 @@ import { useGsapSection } from '@/hooks/useGsapSection'
 import CaseStudyDialog from '@/components/CaseStudyDialog'
 import {
   AirEventVisual,
+  BountiplyVisual,
+  BytecadeVisual,
   FabricationVisual,
+  JobHunterVisual,
   PetmaniaVisual,
 } from '@/components/projects/visuals'
 import {
@@ -19,45 +22,75 @@ import { projects, type Project } from '@/data/portfolioData'
 type ExtendedMeta = SpreadMeta & { filter: FilterKey }
 
 const META: Record<string, ExtendedMeta> = {
-  airevent: {
-    feature: '01 of 03',
-    status: 'Production',
-    year: '2025',
-    domainLabel: 'Virtual events · SaaS',
-    filter: 'saas',
-    primaryTech: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'AWS', 'Stripe'],
+  'job-hunter': {
+    status: 'Personal',
+    year: '2026',
+    domainLabel: 'AI tooling · Local-first',
+    filter: 'personal',
+    primaryTech: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'Claude Code'],
     stats: [
-      { value: 4, label: 'Third-party integrations' },
-      { value: 5, label: 'Participant roles' },
-      { value: 9, label: 'Platform modules' },
+      { value: 30, suffix: '+', label: 'Job boards covered' },
+      { value: 5, label: 'Scoring factors' },
+      { value: 0, label: 'Auto-sent applications' },
+    ],
+    Visual: JobHunterVisual,
+  },
+  airevent: {
+    status: 'Professional',
+    year: '2025 — Now',
+    domainLabel: 'Virtual events · SaaS',
+    filter: 'work',
+    primaryTech: ['React', 'Material UI', 'SWR', 'Stripe', 'Java', 'Spring Boot'],
+    stats: [
+      { value: 25, suffix: '%', label: 'Fewer scheduling errors' },
+      { value: 40, suffix: '%', label: 'Higher engagement' },
     ],
     Visual: AirEventVisual,
   },
+  bountiply: {
+    status: 'Professional',
+    year: '2025 — Now',
+    domainLabel: 'Loyalty · SaaS',
+    filter: 'work',
+    primaryTech: ['React', 'Material UI', 'Java', 'Spring Boot', 'AWS', 'Claude API'],
+    stats: [
+      { value: 20, suffix: '+', label: 'Platform microservices' },
+      { value: 2, label: 'Approvals per receipt' },
+    ],
+    Visual: BountiplyVisual,
+  },
   petmania: {
-    feature: '02 of 03',
     status: 'Thesis',
     year: '2025',
     domainLabel: 'Healthcare · Vet clinic',
-    filter: 'healthcare',
+    filter: 'personal',
     primaryTech: ['React', 'TypeScript', 'Spring Boot', 'MySQL', 'Tailwind'],
     stats: [
       { value: 7, label: 'Linked entities' },
-      { value: 1, label: 'Production system' },
-      { value: 100, suffix: '%', label: 'SMS uptime' },
+      { value: 1, label: 'Developer, end to end' },
     ],
     Visual: PetmaniaVisual,
   },
+  bytecade: {
+    status: 'Personal',
+    year: '2026',
+    domainLabel: 'Education · Gamified',
+    filter: 'personal',
+    primaryTech: ['Next.js', 'TypeScript', 'Tailwind', 'Supabase', 'Stripe'],
+    stats: [
+      { value: 3, label: 'Learning tracks' },
+    ],
+    Visual: BytecadeVisual,
+  },
   'fabrication-shop': {
-    feature: '03 of 03',
-    status: 'Custom',
-    year: '2025',
-    domainLabel: 'Manufacturing · Multi-tenant',
-    filter: 'manufacturing',
+    status: 'Personal',
+    year: '2026',
+    domainLabel: 'Manufacturing · Family business',
+    filter: 'personal',
     primaryTech: ['Next.js', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Docker'],
     stats: [
-      { value: 4, label: 'BoM state transitions' },
-      { value: 100, suffix: '%', label: 'Order audit trail' },
-      { value: 1, label: 'Tenant-scoped schema' },
+      { value: 5, label: 'Order states' },
+      { value: 1, label: 'Event per status change' },
     ],
     Visual: FabricationVisual,
   },
@@ -76,10 +109,7 @@ export default function Projects() {
         if (meta) acc[meta.filter] = (acc[meta.filter] ?? 0) + 1
         return acc
       },
-      { all: total, saas: 0, healthcare: 0, manufacturing: 0 } as Record<
-        FilterKey,
-        number
-      >,
+      { all: total, work: 0, personal: 0 } as Record<FilterKey, number>,
     )
   }, [])
 
@@ -100,7 +130,7 @@ export default function Projects() {
         </div>
 
         <div className="mt-10 space-y-10">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const meta = META[project.id]
             if (!meta) return null
             const dimmed = filter !== 'all' && meta.filter !== filter
@@ -109,6 +139,7 @@ export default function Projects() {
                 key={project.id}
                 project={project}
                 meta={meta}
+                feature={`${pad(index + 1)} of ${pad(projects.length)}`}
                 dimmed={dimmed}
                 onOpen={() => setActive(project)}
               />
@@ -122,6 +153,10 @@ export default function Projects() {
   )
 }
 
+function pad(n: number): string {
+  return String(n).padStart(2, '0')
+}
+
 function PageHeader() {
   return (
     <header className="border-b border-border/60 pb-8">
@@ -131,17 +166,15 @@ function PageHeader() {
             Page 03 · Selected Work
           </p>
           <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
-            Three case studies, one engineer.
+            Six projects, start to finish.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-            Full-stack work across virtual events SaaS, a veterinary clinic
-            platform, and a custom motorcycle-accessories fabrication shop —
-            with the same emphasis on schema design, explicit state, and
-            production ownership.
+            Two SaaS platforms from my day job and four projects of my own,
+            starting with Job Hunter, my AI-assisted job search tracker.
           </p>
         </div>
         <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
-          Spread · 3 features
+          Spread · {projects.length} features
         </p>
       </div>
     </header>

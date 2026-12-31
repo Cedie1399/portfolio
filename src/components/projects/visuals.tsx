@@ -125,6 +125,165 @@ export function AirEventVisual() {
   )
 }
 
+export function JobHunterVisual() {
+  const columns = [
+    { label: 'prospect', scores: [91, 84, 76] },
+    { label: 'applied', scores: [88, 79] },
+    { label: 'interview', scores: [93] },
+  ]
+  return (
+    <svg viewBox="0 0 320 180" {...COMMON}>
+      <rect width="320" height="180" fill="#0b0f14" />
+      <g fontFamily="ui-monospace, monospace" fontSize="8">
+        {columns.map((col, c) => {
+          const x = 28 + c * 92
+          return (
+            <g key={col.label}>
+              <rect
+                x={x}
+                y="22"
+                width="80"
+                height="126"
+                rx="5"
+                fill="#0f1419"
+                stroke="#1f2632"
+              />
+              <text x={x + 8} y="36" fill="#8b949e">
+                {col.label}
+              </text>
+              {col.scores.map((score, i) => {
+                const y = 44 + i * 33
+                const accent = score >= 85
+                return (
+                  <g key={score}>
+                    <rect
+                      x={x + 6}
+                      y={y}
+                      width="68"
+                      height="27"
+                      rx="3"
+                      fill="#161b22"
+                      stroke={accent ? '#34d399' : '#3a4658'}
+                      strokeOpacity="0.8"
+                    />
+                    <path
+                      d={`M${x + 12} ${y + 10} h28 M${x + 12} ${y + 17} h20`}
+                      stroke="#8b949e"
+                      strokeOpacity="0.6"
+                      strokeWidth="2"
+                    />
+                    <text
+                      x={x + 68}
+                      y={y + 17}
+                      textAnchor="end"
+                      fill={accent ? '#34d399' : '#e6edf3'}
+                    >
+                      {score}
+                    </text>
+                  </g>
+                )
+              })}
+            </g>
+          )
+        })}
+      </g>
+    </svg>
+  )
+}
+
+export function BountiplyVisual() {
+  const steps = [
+    { x: 122, label: 'validate' },
+    { x: 186, label: 'approve' },
+    { x: 250, label: 'points' },
+  ]
+  return (
+    <svg viewBox="0 0 320 180" {...COMMON}>
+      <rect width="320" height="180" fill="#0b0f14" />
+      {/* receipt */}
+      <path
+        d="M30 34 H92 V142 l-8 -6 -8 6 -7 -6 -8 6 -8 -6 -8 6 -8 -6 -7 6 Z"
+        fill="#161b22"
+        stroke="#8b949e"
+        strokeOpacity="0.6"
+      />
+      <path
+        d="M40 50 h30 M40 64 h42 M40 74 h36 M40 84 h42"
+        stroke="#8b949e"
+        strokeOpacity="0.5"
+        strokeWidth="2"
+      />
+      <path d="M40 104 h42" stroke="#34d399" strokeWidth="3" />
+      {/* scan line */}
+      <path d="M24 94 H98" stroke="#34d399" strokeDasharray="3 3" />
+      <path
+        d="M98 88 H122 M168 88 H186 M232 88 H250"
+        stroke="#3a4658"
+        strokeWidth="1.5"
+      />
+      <g fontFamily="ui-monospace, monospace" fontSize="8" textAnchor="middle">
+        {steps.map((s, i) => {
+          const last = i === steps.length - 1
+          return (
+            <g key={s.label}>
+              <rect
+                x={s.x}
+                y="70"
+                width="46"
+                height="36"
+                rx="5"
+                fill="#0f1419"
+                stroke={last ? '#34d399' : '#3a4658'}
+              />
+              <text
+                x={s.x + 23}
+                y="91"
+                fill={last ? '#34d399' : '#e6edf3'}
+              >
+                {s.label}
+              </text>
+            </g>
+          )
+        })}
+      </g>
+    </svg>
+  )
+}
+
+export function BytecadeVisual() {
+  // Forgetting curve: each review resets recall and the next gap is longer.
+  const reviews = [40, 80, 145, 245]
+  return (
+    <svg viewBox="0 0 320 180" {...COMMON}>
+      <rect width="320" height="180" fill="#0b0f14" />
+      <path
+        d="M40 40 V135 H295"
+        fill="none"
+        stroke="#3a4658"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M40 50 Q50 88 80 98 V50 Q98 84 145 96 V50 Q175 80 245 94 V50 Q265 64 295 70"
+        fill="none"
+        stroke="#34d399"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      {reviews.map((x) => (
+        <circle key={x} cx={x} cy="50" r="3.5" fill="#34d399" />
+      ))}
+      <g fontFamily="ui-monospace, monospace" fontSize="8" fill="#8b949e">
+        <text x="40" y="32">
+          recall
+        </text>
+        <text x="295" y="149" textAnchor="end">
+          time between reviews grows
+        </text>
+      </g>
+    </svg>
+  )
+}
+
 export function PetmaniaVisual() {
   return (
     <svg viewBox="0 0 320 180" {...COMMON}>

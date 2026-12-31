@@ -54,7 +54,7 @@ function HeroContent() {
       </div>
 
       <p className="mt-6 font-display text-[10px] uppercase tracking-[0.32em] text-muted md:text-xs">
-        Featuring the Software Development Engineer
+        Featuring the {profile.role}
       </p>
 
       <h1 className="mt-3 font-display text-[2.75rem] font-semibold leading-[1.02] tracking-tight text-fg md:text-7xl lg:text-[5.2rem]">
@@ -94,9 +94,8 @@ function HeroContent() {
         <span className="float-left mr-2 font-display text-5xl font-semibold leading-[0.85] text-accent">
           A
         </span>
-        full-stack engineer growing into systems work — schema design,
-        state-machine modeling, and production deployment for SaaS and
-        manufacturing platforms. Currently building{' '}
+        full-stack developer who builds React interfaces and the Spring Boot
+        APIs behind them. Currently working on{' '}
         <span className="text-fg">{profile.currentlyBuilding}</span>.
       </p>
 

@@ -10,6 +10,7 @@ import { CareerArc } from '@/components/experience/CareerArc'
 import { Chapter, type ChapterEntry } from '@/components/experience/Chapter'
 import {
   BootcampArt,
+  InternArt,
   SdeArt,
   WebDevArt,
 } from '@/components/experience/roleArt'
@@ -25,20 +26,35 @@ const CHAPTERS: ChapterEntry[] = experiences.map((exp) => {
         Icon: CodeIcon,
         Art: SdeArt,
         pullQuote:
-          'Engineering across the AirEvent Gala stack — events, exhibitor booths, payments, and reporting on a single Spring Boot + React platform.',
+          'Frontend on Airevent, full stack on Bountiply — from drag-and-drop scheduling to the service that validates receipts.',
         stats: [
-          { value: 9, label: 'Platform modules' },
-          { value: 4, label: 'Third-party integrations' },
-          { value: 1, suffix: '+', label: 'Year on team' },
+          { value: 25, suffix: '%', label: 'Fewer scheduling errors' },
+          { value: 40, suffix: '%', label: 'Higher engagement' },
+          { value: 2, label: 'Platforms' },
         ],
         tech: [
+          'React',
+          'Material UI',
+          'SWR',
           'Java',
           'Spring Boot',
           'PostgreSQL',
-          'React',
-          'AWS',
-          'Stripe',
         ],
+      }
+    case 'sri-intern':
+      return {
+        key: exp.id,
+        exp,
+        Icon: CodeIcon,
+        Art: InternArt,
+        pullQuote:
+          'Reworked how a slow React application fetched its data, and brought its interface back in line with the design.',
+        stats: [
+          { value: 30, suffix: '%', label: 'Faster page loads' },
+          { value: 40, suffix: '%', label: 'More interaction' },
+          { value: 5, label: 'Month practicum' },
+        ],
+        tech: ['React', 'Material UI', 'REST APIs'],
       }
     case 'sri-web-developer':
       return {
@@ -47,7 +63,7 @@ const CHAPTERS: ChapterEntry[] = experiences.map((exp) => {
         Icon: BriefcaseIcon,
         Art: WebDevArt,
         pullQuote:
-          'Maintained and shipped new pages across a portfolio of sites — a 25% improvement in page load times and 99% uptime.',
+          'Built and maintained client WordPress sites — 25% faster page loads and 99% uptime.',
         stats: [
           { value: 3, label: 'Years tenure' },
           { value: 25, suffix: '%', label: 'Faster page loads' },
@@ -119,7 +135,7 @@ export default function Experience() {
               key: c.key,
               year: yearOf(c.exp.period),
               marker: markerOf(c.exp.period),
-              shortLabel: c.exp.role.split(' ').slice(0, 2).join(' '),
+              shortLabel: c.exp.shortLabel ?? c.exp.role,
               Icon: c.Icon,
             }))}
             activeKey={activeKey}
@@ -155,14 +171,14 @@ function PageHeader() {
             Where I've built.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-            Three career chapters at Solutions Resource Inc — start as a
-            bootcamp graduate, three years as Web Developer, and a return as
-            Software Development Engineer on AirEvent Gala. Click any node on
-            the arc to read its chapter.
+            Four chapters at Solutions Resource Inc — bootcamp, three years as
+            a WordPress Developer, an internship during my degree, and a
+            return as Software Development Engineer. Click any node on the arc
+            to read its chapter.
           </p>
         </div>
         <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
-          CV · 3 chapters
+          CV · {CHAPTERS.length} chapters
         </p>
       </div>
     </header>

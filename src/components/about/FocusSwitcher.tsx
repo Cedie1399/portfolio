@@ -36,7 +36,7 @@ const FOCUS: FocusEntry[] = [
     Icon: DatabaseIcon,
     Illustration: SchemaIllustration,
     linked: [
-      { label: 'AirEvent Gala', href: '#work' },
+      { label: 'Bountiply', href: '#work' },
       { label: 'Petmania', href: '#work' },
     ],
   },
@@ -44,10 +44,13 @@ const FOCUS: FocusEntry[] = [
     key: 'state',
     tab: 'State Machines',
     title: 'Explicit transitions over implicit in-between states.',
-    body: 'Bill-of-Materials states, order statuses, and approval flows modeled as named transitions on a graph — so the floor never reaches a state by accident, and every status change leaves an audit trail.',
+    body: 'Order statuses and approval flows modeled as named transitions on a graph — so nothing reaches a state by accident, and every status change leaves an audit trail.',
     Icon: WorkflowIcon,
     Illustration: StateMachineIllustration,
-    linked: [{ label: 'Fabrication shop', href: '#work' }],
+    linked: [
+      { label: 'Bountiply', href: '#work' },
+      { label: 'Fabrication System', href: '#work' },
+    ],
   },
   {
     key: 'production',

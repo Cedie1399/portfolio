@@ -19,4 +19,7 @@ export const BRAND_COLORS: Record<string, string> = {
   Nginx: '#22c55e',
   GitHub: '#e6edf3',
   GitLab: '#fb923c',
+  Claude: '#d97757',
+  'Claude Code': '#d97757',
+  Stripe: '#a5b4fc',
 }

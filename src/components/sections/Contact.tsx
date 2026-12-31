@@ -81,7 +81,7 @@ function PageHeader() {
             Let's build something.
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-            Software Development Engineer roles, contract work, or interesting
+            Full-stack and frontend roles, contract work, or interesting
             systems problems — pick a topic below and the subject line writes
             itself.
           </p>
@@ -142,7 +142,7 @@ function CallOut() {
       <dl className="mt-5 space-y-4">
         <Field label="Based" value={profile.location} />
         <Field label="Status" value={profile.status} accent />
-        <Field label="Stack" value="Java · Spring · React · Postgres" />
+        <Field label="Stack" value="React · TypeScript · Java · Spring Boot" />
         <Field label="Currently" value={profile.currentlyBuilding} />
       </dl>
     </aside>

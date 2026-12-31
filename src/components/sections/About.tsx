@@ -20,27 +20,27 @@ type Stat = {
 
 const STATS: Stat[] = [
   {
-    target: 6,
+    target: 4,
     suffix: '+',
-    label: 'Years building',
-    caption: 'since 2019',
+    label: 'Years at work',
+    caption: 'first role in 2019',
     Icon: CalendarIcon,
   },
   {
-    target: 3,
-    label: 'Systems shipped',
-    caption: 'to production',
+    target: 6,
+    label: 'Projects featured',
+    caption: 'work + personal',
     Icon: LayersIcon,
   },
   {
     target: 99,
     suffix: '%',
     label: 'Uptime delivered',
-    caption: 'on owned infra',
+    caption: 'on client websites',
     Icon: ActivityIcon,
   },
   {
-    target: 18,
+    target: 25,
     suffix: '+',
     label: 'Tools in stack',
     caption: 'frontend → infra',
@@ -79,7 +79,7 @@ function PageHeader() {
             Page 02 · About
           </p>
           <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
-            Engineer growing into systems work.
+            From client websites to full-stack products.
           </h2>
         </div>
         <p className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-subtle md:block">
@@ -120,7 +120,7 @@ function FeatureArticle() {
 
       <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
         <span className="float-left mr-2 mt-1 font-display text-6xl font-semibold leading-[0.78] text-accent md:text-7xl">
-          G
+          {profile.about.charAt(0)}
         </span>
         {profile.about.slice(1)}
       </p>
@@ -143,10 +143,9 @@ function FeatureArticle() {
       <p className="text-sm leading-relaxed text-muted md:text-base">
         Currently building{' '}
         <span className="text-fg">{profile.currentlyBuilding}</span>
-        {' '}— a virtual event management platform spanning events, exhibitor
-        booths, payments, and reporting. Spring Boot + PostgreSQL on the
-        backend, React on top, integrating Stripe, AWS, and Twilio as
-        first-class concerns.
+        {' '}— a loyalty and rewards platform where I work full stack, and a
+        virtual event platform where I focus on the frontend. Outside work I
+        build tools I use myself, like Job Hunter.
       </p>
     </article>
   )
@@ -216,8 +215,8 @@ function Marginalia() {
         Editor's note
       </p>
       <p className="mt-2 text-xs leading-relaxed text-muted">
-        Numbers tick up the first time this column scrolls into view — they
-        reflect work owned end-to-end, not aggregate team output.
+        Uptime covers the client WordPress sites I maintained from 2019 to
+        2022. The projects are written up under Selected Work.
       </p>
     </div>
   )

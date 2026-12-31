@@ -12,8 +12,7 @@ export type ProjectStat = {
 }
 
 export type SpreadMeta = {
-  feature: string
-  status: 'Production' | 'Thesis' | 'Custom'
+  status: 'Professional' | 'Personal' | 'Thesis'
   year: string
   domainLabel: string
   primaryTech: string[]
@@ -24,17 +23,25 @@ export type SpreadMeta = {
 type Props = {
   project: Project
   meta: SpreadMeta
+  /** Position label, e.g. "01 of 06". */
+  feature: string
   dimmed: boolean
   onOpen: () => void
 }
 
 const STATUS_TONE: Record<SpreadMeta['status'], string> = {
-  Production: 'border-accent/40 bg-accent/10 text-accent',
+  Professional: 'border-accent/40 bg-accent/10 text-accent',
   Thesis: 'border-hairline/30 bg-hairline/5 text-hairline',
-  Custom: 'border-border bg-elevated/60 text-muted',
+  Personal: 'border-border bg-elevated/60 text-muted',
 }
 
-export function ProjectSpread({ project, meta, dimmed, onOpen }: Props) {
+export function ProjectSpread({
+  project,
+  meta,
+  feature,
+  dimmed,
+  onOpen,
+}: Props) {
   const { Visual } = meta
 
   return (
@@ -51,7 +58,7 @@ export function ProjectSpread({ project, meta, dimmed, onOpen }: Props) {
       {/* Header strip */}
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 bg-canvas/40 px-6 py-3 md:px-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent">
-          Feature · {meta.feature}
+          Feature · {feature}
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -59,7 +66,7 @@ export function ProjectSpread({ project, meta, dimmed, onOpen }: Props) {
           >
             <span
               aria-hidden="true"
-              className={`h-1.5 w-1.5 rounded-full ${meta.status === 'Production' ? 'bg-accent' : 'bg-current'}`}
+              className={`h-1.5 w-1.5 rounded-full ${meta.status === 'Professional' ? 'bg-accent' : 'bg-current'}`}
             />
             {meta.status}
           </span>
@@ -163,7 +170,7 @@ function ClickableVisual({
         </span>
       </button>
       <figcaption className="mt-3 max-w-xl text-[11px] uppercase tracking-[0.22em] text-subtle">
-        Fig. {project.id.slice(0, 3)} — System topology, illustrated.
+        Fig. {project.id.slice(0, 3)} — Illustration.
       </figcaption>
     </figure>
   )

@@ -17,73 +17,88 @@ type Cohort = { label: string; items: CohortItem[] }
 
 const HEADLINE_SIX: HeadlineEntry[] = [
   {
-    name: 'Java',
-    role: 'Backend runtime',
-    copy: 'Primary backend language at Solutions Resource Inc. Versions 11, 17, and 21 in production across projects — reached for when correctness and predictable performance matter more than time-to-prototype.',
-    usedIn: ['AirEvent Gala', 'Petmania', 'Fabrication shop'],
-  },
-  {
-    name: 'Spring Boot',
-    role: 'API framework',
-    copy: 'The framework I write APIs in. Layered Controller → Service → Repository on every backend; JPA Specifications for dynamic filters; Spring Events for the async work that shouldn\'t block the request path.',
-    usedIn: ['AirEvent Gala', 'Petmania', 'Fabrication shop'],
-  },
-  {
-    name: 'PostgreSQL',
-    role: 'Primary database',
-    copy: 'Default relational store. Multi-tenant schemas on AirEvent Gala, BoM state-machine tables on the fabrication shop. Indexes added when measured, not assumed.',
-    usedIn: ['AirEvent Gala', 'Fabrication shop'],
-  },
-  {
     name: 'React',
     role: 'Frontend framework',
-    copy: 'The UI layer for every web project I ship — from clinic dashboards to event consoles to this site. Component patterns matured to the point of feeling boring, which is the goal.',
-    usedIn: ['AirEvent Gala', 'Petmania', 'Fabrication shop', 'This site'],
+    copy: 'My main tool at work and at home. At Solutions Resource I build reusable Material UI components, custom hooks, and interfaces like a drag-and-drop schedule builder.',
+    usedIn: ['Airevent', 'Bountiply', 'Job Hunter', 'Petmania', 'This site'],
   },
   {
     name: 'TypeScript',
     role: 'Frontend language',
-    copy: "Default for any non-trivial frontend. The type system pays for itself the first time a refactor lands and the compiler catches what code review wouldn't have.",
-    usedIn: ['Petmania', 'Fabrication shop', 'This site'],
+    copy: 'My default for personal projects. It pays for itself the first time a refactor lands and the compiler catches what a review would have missed.',
+    usedIn: ['Job Hunter', 'Bytecade', 'Petmania', 'Fabrication System', 'This site'],
   },
   {
-    name: 'AWS',
-    role: 'Storage + email',
-    copy: 'S3 for asset storage and SES for transactional email on AirEvent Gala. Service breadth earned per project, not collected for résumé reasons.',
-    usedIn: ['AirEvent Gala'],
+    name: 'Java',
+    role: 'Backend language',
+    copy: 'The language behind the backends I work on, both at Solutions Resource and in my own full-stack projects.',
+    usedIn: ['Bountiply', 'Airevent', 'Petmania', 'Fabrication System'],
+  },
+  {
+    name: 'Spring Boot',
+    role: 'API framework',
+    copy: 'What I write Java APIs in: from single endpoints that unblock a frontend feature to a full receipt-validation service with roles and two-step approval.',
+    usedIn: ['Bountiply', 'Airevent', 'Petmania', 'Fabrication System'],
+  },
+  {
+    name: 'PostgreSQL',
+    role: 'Relational database',
+    copy: 'My usual choice for new projects, run in Docker or through Supabase. It holds order histories for the fabrication shop and review schedules for Bytecade.',
+    usedIn: ['Bountiply', 'Bytecade', 'Fabrication System'],
+  },
+  {
+    name: 'Claude',
+    role: 'AI integration',
+    copy: 'I build with AI and build AI into products: reading receipts for validators at work, and finding and scoring jobs in Job Hunter. In both, a person makes the final call.',
+    usedIn: ['Job Hunter', 'Bountiply'],
   },
 ]
 
 const COHORTS: Cohort[] = [
   {
-    label: 'Frameworks & UI',
+    label: 'Frontend',
     items: [
       { name: 'Next.js', role: 'App framework' },
+      { name: 'JavaScript', role: 'ES6+' },
+      { name: 'HTML5 + CSS3', role: 'Responsive design' },
       { name: 'Tailwind CSS', role: 'UI styling' },
+      { name: 'Material UI', role: 'Component library' },
+      { name: 'SWR', role: 'Data fetching' },
       { name: 'Vite', role: 'Build tool' },
-      { name: 'React Three Fiber', role: '3D in React' },
-      { name: 'Three.js', role: '3D engine' },
+      { name: 'WordPress', role: 'Client sites' },
     ],
   },
   {
-    label: 'Data',
-    items: [{ name: 'MySQL', role: 'Relational database' }],
+    label: 'Backend & data',
+    items: [
+      { name: 'REST APIs', role: 'Design + integration' },
+      { name: 'Stripe', role: 'Payments' },
+      { name: 'FastAPI', role: 'Python APIs' },
+      { name: 'MySQL', role: 'Relational database' },
+      { name: 'Supabase', role: 'Managed Postgres' },
+    ],
   },
   {
-    label: 'Infra & ops',
+    label: 'Infra & tools',
     items: [
       { name: 'Docker', role: 'Containerization' },
       { name: 'Vercel', role: 'Hosting · CI' },
-      { name: 'Linux', role: 'Server OS' },
-      { name: 'Nginx', role: 'Reverse proxy' },
+      { name: 'AWS', role: 'Cloud services' },
+      { name: 'Git', role: 'Version control' },
+      { name: 'Figma', role: 'Design handoff' },
     ],
   },
   {
-    label: 'Source control',
+    label: 'AI tools',
     items: [
-      { name: 'GitHub', role: 'Code hosting' },
-      { name: 'GitLab', role: 'Code hosting' },
+      { name: 'Claude Code', role: 'Agentic coding' },
+      { name: 'Gemini CLI', role: 'Agentic coding' },
+      { name: 'Google Antigravity', role: 'Agentic IDE' },
     ],
+  },
+  {
+    label: 'Familiar with',
+    items: [{ name: 'PHP (Laravel)', role: 'Backend' }],
   },
 ]
 
@@ -156,11 +171,11 @@ function HeadlineLead() {
         The Headline Six
       </p>
       <h3 className="mt-3 font-display text-xl font-semibold leading-tight text-fg sm:text-2xl md:text-4xl">
-        Six tools that ship on every current project.
+        Six tools behind the work above.
       </h3>
       <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-        Earned through production work — not collected for résumé reasons.
-        Each one has a story; the rest of the kit waits below the fold.
+        Where I use each one, and what for. The rest of the kit is listed
+        below.
       </p>
     </div>
   )
@@ -360,8 +375,7 @@ function ClosingNote() {
         "
       </span>
       <p className="max-w-2xl font-display text-base leading-snug text-fg/90 md:text-lg">
-        The tool is the boring part. What it gets used for is the story —
-        every entry here points back at a case study.
+        The tool is the boring part. What it gets used for is the story.
       </p>
       <footer className="mt-3 text-[10px] uppercase tracking-[0.3em] text-subtle">
         — Editor's note

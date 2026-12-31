@@ -43,7 +43,7 @@ export function SdeArt() {
           y="118"
           textAnchor="middle"
           fill="#34d399"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="10"
           fontWeight="600"
         >
@@ -54,7 +54,7 @@ export function SdeArt() {
           y="130"
           textAnchor="middle"
           fill="#8b949e"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="8"
         >
           spring boot
@@ -121,7 +121,7 @@ function Service({
         y={y + (small ? 16 : 14)}
         textAnchor="middle"
         fill={accent ? '#34d399' : '#e6edf3'}
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize={small ? 8 : 9}
         fontWeight="600"
       >
@@ -133,13 +133,59 @@ function Service({
           y={y + 26}
           textAnchor="middle"
           fill="#8b949e"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="7"
         >
           {sub}
         </text>
       )}
     </g>
+  )
+}
+
+export function InternArt() {
+  const bars = [
+    { y: 70, label: 'before', width: 250, accent: false },
+    { y: 120, label: 'after', width: 175, accent: true },
+  ]
+  return (
+    <svg viewBox="0 0 360 240" {...FRAME}>
+      <rect width="360" height="240" fill="#0b0f14" />
+      <g fontFamily="ui-monospace, monospace" fontSize="9">
+        <text x="30" y="40" fill="#8b949e">
+          page load time
+        </text>
+        {bars.map((b) => (
+          <g key={b.label}>
+            <text x="30" y={b.y + 15} fill={b.accent ? '#34d399' : '#8b949e'}>
+              {b.label}
+            </text>
+            <rect
+              x="80"
+              y={b.y}
+              width={b.width}
+              height="24"
+              rx="4"
+              fill="#161b22"
+              stroke={b.accent ? '#34d399' : '#3a4658'}
+              strokeWidth="1.2"
+            />
+          </g>
+        ))}
+        <path
+          d="M255 132 L330 132"
+          stroke="#34d399"
+          strokeOpacity="0.5"
+          strokeDasharray="3 3"
+        />
+        <text x="292" y="122" textAnchor="middle" fill="#34d399">
+          −30%
+        </text>
+        <text x="30" y="195" fill="#34d399">
+          react · material ui · rest
+        </text>
+      </g>
+    </svg>
   )
 }
 
@@ -190,7 +236,7 @@ export function WebDevArt() {
         x="20"
         y="228"
         fill="#34d399"
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="8"
       >
         99% uptime · 25% faster
@@ -287,7 +333,7 @@ export function BootcampArt() {
 
       {/* terminal "code stream" */}
       <g
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="9"
         fill="#3a4658"
         opacity="0.7"
@@ -349,7 +395,7 @@ export function BootcampArt() {
           x="20"
           y="218"
           fill="#34d399"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="8"
         >
           foundations · ready to ship
@@ -393,7 +439,7 @@ function SkillCard({
         y={cy + 4}
         textAnchor="middle"
         fill={accent ? '#34d399' : '#e6edf3'}
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="10"
         fontWeight="600"
       >

@@ -12,10 +12,10 @@ type Topic = {
 const TOPICS: Topic[] = [
   {
     key: 'sde',
-    label: 'SDE role',
-    subject: 'SDE role inquiry',
+    label: 'Developer role',
+    subject: 'Developer role inquiry',
     body:
-      "Hi Cyrus,\n\nWe're looking for a Software Development Engineer and your portfolio caught our eye. Would you have time for a short call?\n\n— ",
+      "Hi Cyrus,\n\nWe're looking for a full stack developer and your portfolio caught our eye. Would you have time for a short call?\n\n— ",
   },
   {
     key: 'contract',

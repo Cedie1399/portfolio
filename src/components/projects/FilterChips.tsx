@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn'
 
-export type FilterKey = 'all' | 'saas' | 'healthcare' | 'manufacturing'
+export type FilterKey = 'all' | 'work' | 'personal'
 
 type Props = {
   active: FilterKey
@@ -10,9 +10,8 @@ type Props = {
 
 const OPTIONS: { key: FilterKey; label: string }[] = [
   { key: 'all', label: 'All' },
-  { key: 'saas', label: 'SaaS' },
-  { key: 'healthcare', label: 'Healthcare' },
-  { key: 'manufacturing', label: 'Manufacturing' },
+  { key: 'work', label: 'Work' },
+  { key: 'personal', label: 'Personal' },
 ]
 
 export function FilterChips({ active, onChange, counts }: Props) {

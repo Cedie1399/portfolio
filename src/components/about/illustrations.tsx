@@ -78,7 +78,7 @@ export function SchemaIllustration() {
         x="120"
         y="68"
         fill="#34d399"
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="9"
         opacity="0.8"
       >
@@ -130,7 +130,7 @@ function Table({
         x={x + 6}
         y={y + 11}
         fill={accent ? '#34d399' : '#e6edf3'}
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="9"
         fontWeight="600"
       >
@@ -142,7 +142,7 @@ function Table({
           x={x + 6}
           y={y + headerH + 9 + i * rowH}
           fill="#8b949e"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="8"
         >
           {r}
@@ -230,7 +230,7 @@ export function StateMachineIllustration() {
 
       {/* transition labels */}
       <g
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="8"
         fill="#34d399"
         opacity="0.9"
@@ -281,7 +281,7 @@ function StateNode({
         y={cy + 3}
         fill={accent || final ? '#34d399' : '#e6edf3'}
         textAnchor="middle"
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="8"
         fontWeight="600"
       >
@@ -334,7 +334,7 @@ export function ProductionIllustration() {
           x="52"
           y="158"
           fill="#8b949e"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="9"
           textAnchor="start"
         >
@@ -362,7 +362,7 @@ export function ProductionIllustration() {
           x="52"
           y="203"
           fill="#34d399"
-          fontFamily="ui-monospace"
+          fontFamily="ui-monospace, monospace"
           fontSize="8"
         >
           99.2% uptime · 24h
@@ -407,7 +407,7 @@ function PipelineStage({
         y={y + 22}
         textAnchor="middle"
         fill={accent ? '#34d399' : '#e6edf3'}
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="10"
         fontWeight="600"
       >
@@ -418,7 +418,7 @@ function PipelineStage({
         y={y + 36}
         textAnchor="middle"
         fill="#8b949e"
-        fontFamily="ui-monospace"
+        fontFamily="ui-monospace, monospace"
         fontSize="8"
       >
         {sub}

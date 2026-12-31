@@ -39,7 +39,7 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
         />
 
         {/* Markers — chronological left → right (oldest first) */}
-        <ol className="relative grid grid-cols-3 gap-2 md:gap-4">
+        <ol className="relative grid grid-cols-4 gap-2 md:gap-4">
           {[...chapters].reverse().map((c) => {
             const isActive = c.key === activeKey
             return (

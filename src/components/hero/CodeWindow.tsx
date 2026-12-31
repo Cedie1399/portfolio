@@ -160,7 +160,7 @@ const LINES: Record<TabKey, ReactNode[]> = {
     </>,
     <>
       {'  '}
-      <Prop>role</Prop>: <Str>'Software Development Engineer'</Str>,
+      <Prop>role</Prop>: <Str>'Full Stack Developer'</Str>,
     </>,
     <>
       {'  '}
@@ -168,7 +168,7 @@ const LINES: Record<TabKey, ReactNode[]> = {
     </>,
     <>
       {'  '}
-      <Prop>building</Prop>: <Str>'AirEvent Gala'</Str>,
+      <Prop>building</Prop>: <Str>'Bountiply, Airevent'</Str>,
     </>,
     <>
       {'  '}
@@ -196,12 +196,12 @@ const LINES: Record<TabKey, ReactNode[]> = {
     </>,
     <>
       {'  '}
-      <Prop>infra</Prop>: [<Str>'Docker'</Str>, <Str>'AWS'</Str>,{' '}
+      <Prop>infra</Prop>: [<Str>'Docker'</Str>, <Str>'Supabase'</Str>,{' '}
       <Str>'Vercel'</Str>],
     </>,
     <>
       {'  '}
-      <Prop>years</Prop>: <Num>6</Num>,
+      <Prop>since</Prop>: <Num>2019</Num>,
     </>,
     <>{'}'}</>,
   ],
