@@ -38,8 +38,8 @@ export function AcademicTimeline() {
               <GraduationCapIcon className="h-6 w-6 text-accent" />
             </div>
             <div className="leading-tight">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
-                Bachelor of Science · CS
+              <p className="font-mono text-[11px] uppercase tracking-normal text-subtle sm:tracking-[0.22em]">
+                BS Computer Science
               </p>
               <p className="font-display text-2xl font-semibold text-fg md:text-3xl">
                 Class of 2026

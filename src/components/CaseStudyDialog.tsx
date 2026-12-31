@@ -64,7 +64,7 @@ export default function CaseStudyDialog({ project, onClose }: Props) {
               type="button"
               onClick={onClose}
               aria-label="Close case study"
-              className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted transition-colors hover:border-fg/40 hover:text-fg"
+              className="grid h-11 w-11 place-items-center md:h-8 md:w-8 rounded-full border border-border text-muted transition-colors hover:border-fg/40 hover:text-fg"
             >
               <span aria-hidden="true" className="text-base leading-none">
                 ✕

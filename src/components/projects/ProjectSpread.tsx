@@ -66,7 +66,10 @@ export function ProjectSpread({
             {meta.year}
           </span>
           <span className="text-[11px] uppercase tracking-[0.18em] text-subtle">
-            · {meta.domainLabel}
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·{' '}
+            </span>
+            {meta.domainLabel}
           </span>
         </div>
       </header>

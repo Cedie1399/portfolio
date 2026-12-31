@@ -179,8 +179,8 @@ function PageHeader() {
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
             Four chapters at Solutions Resource Inc — bootcamp, three years as
             a WordPress Developer, an internship during my degree, and a
-            return as Software Development Engineer. Click any node on the arc
-            to read its chapter.
+            return as Software Development Engineer. Pick a role on the arc to
+            read its chapter.
           </p>
         </div>
         <p className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-subtle md:block">

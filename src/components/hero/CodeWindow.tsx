@@ -39,7 +39,7 @@ export function CodeWindow() {
             tabIndex={tab === t ? 0 : -1}
             onClick={() => setTab(t)}
             className={cn(
-              'group/tab relative -mb-px px-4 py-2 font-mono text-[11px] tracking-wide transition-colors',
+              'group/tab relative -mb-px whitespace-nowrap px-2 py-2 font-mono text-[11px] pointer-coarse:min-h-11 min-[360px]:px-3 sm:px-4 sm:tracking-wide transition-colors',
               tab === t
                 ? 'text-fg'
                 : 'text-muted hover:text-fg',

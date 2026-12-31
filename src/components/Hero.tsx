@@ -53,7 +53,7 @@ function HeroContent() {
         </p>
       </div>
 
-      <p className="mt-6 font-display text-[11px] uppercase tracking-[0.32em] text-muted md:text-xs">
+      <p className="mt-6 font-display text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.32em] text-muted md:text-xs">
         Featuring the {profile.role}
       </p>
 

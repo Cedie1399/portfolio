@@ -113,7 +113,7 @@ export default function Skills() {
     <section
       ref={sectionRef}
       id="skills"
-      className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24"
+      className="scroll-mt-24 px-6 py-24"
     >
       <div className="mx-auto max-w-6xl">
         <PageHeader totalTools={totalTools} />
@@ -143,16 +143,16 @@ export default function Skills() {
 
 function PageHeader({ totalTools }: { totalTools: number }) {
   return (
-    <header className="border-b border-border/60 pb-6 sm:pb-8">
+    <header className="border-b border-border/60 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 06 · Skills
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold leading-tight text-fg sm:mt-4 sm:text-3xl md:text-5xl">
+          <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
             Stack &amp; tooling.
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:mt-4 md:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
             A magazine feature on what's in the toolbox — the headline six up
             top with the story behind each one, the supporting cast below.
           </p>
@@ -354,7 +354,7 @@ function ProjectChip({ project }: { project: string }) {
   )
 
   const className =
-    'group/chip inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas/60 px-2.5 py-1 text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:border-accent/40 hover:text-fg'
+    'group/chip inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas/60 px-2.5 py-1 pointer-coarse:min-h-9 pointer-coarse:px-3 text-[11px] uppercase tracking-[0.16em] text-muted transition-colors hover:border-accent/40 hover:text-fg'
 
   if (internal) {
     return (

@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -29,5 +31,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Touch devices: used to enlarge tap targets without changing desktop.
+    plugin(({ addVariant }) =>
+      addVariant('pointer-coarse', '@media (pointer: coarse)'),
+    ),
+  ],
 }

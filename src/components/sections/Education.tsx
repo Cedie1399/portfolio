@@ -24,7 +24,7 @@ export default function Education() {
     <section
       ref={sectionRef}
       id="education"
-      className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-24"
+      className="scroll-mt-24 px-6 py-24"
     >
       <div className="mx-auto max-w-6xl">
         <PageHeader />
@@ -52,16 +52,16 @@ export default function Education() {
 
 function PageHeader() {
   return (
-    <header className="border-b border-border/60 pb-6 sm:pb-8">
+    <header className="border-b border-border/60 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-accent">
             Page 05 · Education
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold leading-tight text-fg sm:mt-4 sm:text-3xl md:text-5xl">
+          <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight text-fg md:text-5xl">
             Class of 2026.
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:mt-4 md:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
             Four years of Computer Science finished alongside — not before —
             a return to Solutions Resource Inc as a Software Development
             Engineer. Classroom on one rail, production code on the other.

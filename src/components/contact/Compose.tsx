@@ -89,7 +89,7 @@ export function Compose({ email }: Props) {
                 onClick={() => setActiveKey(t.key)}
                 aria-pressed={isActive}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors',
+                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] pointer-coarse:min-h-11 pointer-coarse:px-4 font-medium uppercase tracking-[0.18em] transition-colors',
                   isActive
                     ? 'border-accent/60 bg-accent/15 text-accent'
                     : 'border-border bg-elevated/40 text-muted hover:border-hairline/40 hover:text-fg',

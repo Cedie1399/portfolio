@@ -27,7 +27,7 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
           Career arc · interactive
         </p>
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
-          click a node to switch chapter
+          select a role to read it
         </p>
       </div>
 
@@ -81,7 +81,7 @@ export function CareerArc({ chapters, activeKey, onSelect }: Props) {
                   </span>
                   <span
                     className={cn(
-                      'hidden font-mono text-[11px] uppercase tracking-[0.18em] transition-colors md:block',
+                      'text-[10px] leading-tight transition-colors md:font-mono md:text-[11px] md:uppercase md:tracking-[0.18em]',
                       isActive ? 'text-fg' : 'text-subtle',
                     )}
                   >

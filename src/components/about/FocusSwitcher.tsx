@@ -88,13 +88,13 @@ export function FocusSwitcher() {
             tabIndex={f.key === activeKey ? 0 : -1}
             onClick={() => setActiveKey(f.key)}
             className={cn(
-              'group/tab relative flex flex-1 items-center justify-center gap-2 px-3 py-3 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors sm:gap-2.5 sm:text-xs sm:tracking-[0.2em]',
+              'group/tab relative flex flex-auto items-center sm:flex-1 justify-center gap-1.5 px-1.5 py-3 text-[11px] font-medium uppercase tracking-[0.04em] pointer-coarse:min-h-11 sm:px-3 transition-colors sm:gap-2.5 sm:text-xs sm:tracking-[0.2em]',
               f.key === activeKey
                 ? 'text-fg'
                 : 'text-muted hover:text-fg',
             )}
           >
-            <f.Icon className="h-4 w-4" />
+            <f.Icon className="hidden h-4 w-4 shrink-0 min-[360px]:block" />
             <span className="hidden sm:inline">{f.tab}</span>
             <span className="sm:hidden">{f.tab.split(' ')[0]}</span>
             {f.key === activeKey && (
@@ -139,7 +139,7 @@ export function FocusSwitcher() {
                 <li key={title}>
                   <a
                     href={projectHref(title)}
-                    className="group inline-flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.18em] text-accent transition-colors hover:bg-accent/15"
+                    className="group inline-flex items-center gap-1.5 rounded-md border border-accent/40 bg-accent/10 px-2.5 py-1 pointer-coarse:min-h-9 pointer-coarse:px-3 text-[11px] uppercase tracking-[0.18em] text-accent transition-colors hover:bg-accent/15"
                   >
                     {title}
                     <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />

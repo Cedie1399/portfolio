@@ -31,13 +31,13 @@ export default function Header() {
       )}
     >
       <nav
-        className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-3.5"
+        className="mx-auto flex max-w-[75rem] items-center justify-between px-6 py-1.5 md:py-3.5"
         aria-label="Primary"
       >
         <a
           href="#hero"
           onClick={() => setOpen(false)}
-          className="font-display text-sm font-semibold tracking-tight text-fg"
+          className="flex min-h-11 items-center font-display text-sm font-semibold md:min-h-0 tracking-tight text-fg"
         >
           {profile.name}
         </a>
@@ -61,7 +61,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:text-fg md:hidden"
+          className="-mr-3 grid h-11 w-11 place-items-center rounded-md text-muted transition-colors hover:text-fg md:hidden"
         >
           <HamburgerIcon open={open} />
         </button>
